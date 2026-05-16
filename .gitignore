@@ -1,0 +1,22 @@
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumb.db
+
+# Frontend
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/*.local
+
+# Backend
+gov-search-app/backend/backend.log
+gov-search-app/backend/database/*.db
+gov-search-app/backend/uploads/*
+!gov-search-app/backend/uploads/.gitkeep
+
+# Meilisearch
+gov-search-app/meili_data/
