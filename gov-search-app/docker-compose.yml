@@ -11,4 +11,5 @@ services:
       - MEILI_MASTER_KEY=masterKey123
       - MEILI_NO_ANALYTICS=true
       - MEILI_ENV=development
+      - MEILI_EXPERIMENTAL_ENABLE_VECTOR_STORE=true
     restart: always

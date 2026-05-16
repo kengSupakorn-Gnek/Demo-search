@@ -3,6 +3,7 @@ package services
 import (
 	"bytes"
 	"os/exec"
+	"github.com/dslipak/pdf"
 )
 
 type DocumentChunk struct {
@@ -28,7 +29,18 @@ func ExtractTextFromPDF(path string) (string, error) {
 	}
 
 	// Fallback to basic extraction if pdftotext fails or is not found
-	return "", err
+	r, err := pdf.Open(path)
+	if err != nil {
+		return "", err
+	}
+	
+	var buf bytes.Buffer
+	b, err := r.GetPlainText()
+	if err != nil {
+		return "", err
+	}
+	buf.ReadFrom(b)
+	return buf.String(), nil
 }
 
 func ChunkText(text string, chunkSize int, overlap int) []string {
